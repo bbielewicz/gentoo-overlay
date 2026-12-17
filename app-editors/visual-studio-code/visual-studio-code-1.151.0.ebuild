@@ -83,6 +83,6 @@ src_install() {
 }
 
 pkg_postinst() {
-	optfeature "desktop notifications" x11-libs/libnotify
 	optfeature "keyring support" virtual/secret-service
+	optfeature "desktop notifications" x11-libs/libnotify
 }
