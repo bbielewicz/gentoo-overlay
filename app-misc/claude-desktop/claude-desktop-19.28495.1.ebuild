@@ -150,7 +150,7 @@ pkg_postinst() {
 	xdg_pkg_postinst
 
 	optfeature "persistent sign-in" virtual/secret-service
-	optfeature "screen sharing and global shortcuts on Wayland" sys-apps/xdg-desktop-portal
+	optfeature "the Quick Entry shortcut and screen capture on Wayland" sys-apps/xdg-desktop-portal
 	optfeature "Claude Code sandboxing" "sys-apps/bubblewrap net-misc/socat sys-apps/ripgrep"
 	optfeature "Claude Code SSH sessions" net-misc/openssh
 
