@@ -19,7 +19,7 @@ HOMEPAGE="
 SRC_URI="https://github.com/standardnotes/app/releases/download/%40standardnotes%2Fdesktop%40${PV}/${PN}-${PV}-linux-amd64.deb"
 S="${WORKDIR}"
 
-LICENSE="AGPL-3 0BSD Apache-2.0 BSD BSD-2 ISC LGPL-2.1+ MIT"
+LICENSE="0BSD AGPL-3 Apache-2.0 BSD BSD-2 ISC LGPL-2.1+ MIT"
 SLOT="0"
 KEYWORDS="-* ~amd64"
 RESTRICT="bindist mirror strip"
@@ -101,11 +101,11 @@ src_install() {
 pkg_postinst() {
 	xdg_pkg_postinst
 
-	optfeature "keeping the account keys in the system keyring" virtual/secret-service
+	optfeature "storing account keys in the keyring" virtual/secret-service
 
 	if [[ -z ${REPLACING_VERSIONS} ]]; then
 		elog
-		elog "Standard Notes checks for a keyring only on its first start. Without"
-		elog "one, it keeps the keys in its own storage from then on."
+		elog "Standard Notes checks for a keyring only on its first start."
+		elog "Without one, it keeps the keys in its own storage from then on."
 	fi
 }
